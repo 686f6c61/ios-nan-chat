@@ -2,9 +2,10 @@
 
 Todos los cambios notables de **NaN Chat** se documentan en este archivo siguiendo el formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [Versionado Semántico](https://semver.org/lang/es/).
 
-## [Unreleased]
+## [1.1.0] - 2026-12-20
 
 ### Añadido
+- **Integración continua y releases automáticas (GitHub Actions)**: `ios-ci.yml` compila y ejecuta los tests en un simulador iOS en cada cambio de código en `main` y en cada pull request (con caché de SwiftPM y cancelación de ejecuciones previas), y `release.yml` vuelve a pasar los tests y publica la Release de GitHub con las notas de esta sección al subir un tag `v*`.
 - **Presets reales de flujo de trabajo (`PromptPreset`, `PresetSwitcherPill`, `ChatView`, `PromptPresetsView`)**:
   - Modelo enriquecido y retrocompatible con **categorías** (*General*, *Código*, *Escritura*, *Análisis*, *Productividad*), **plantilla inicial opcional** (`starterPrompt`), **temperatura propia** y **preferencia de búsqueda web** (`webSearchPreferred`).
   - **6 presets integrados en español** listos para usar, editables y restaurables sin borrar los propios: *Asistente directo*, *Ingeniero iOS / Código*, *Redactor claro*, *Investigador con fuentes*, *Resumen ejecutivo* y *Crítico honesto*.

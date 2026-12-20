@@ -12,6 +12,7 @@ Desarrollado por [@686f6c61](https://github.com/686f6c61) · Marca Helmcode
 
 ![SwiftUI](https://img.shields.io/badge/SwiftUI-iOS%2018%2B-4934E1?logo=swift&logoColor=white)
 ![SwiftData](https://img.shields.io/badge/SwiftData-100%25%20Local-34C759)
+[![iOS CI](https://github.com/686f6c61/ios-nan-chat/actions/workflows/ios-ci.yml/badge.svg)](https://github.com/686f6c61/ios-nan-chat/actions/workflows/ios-ci.yml)
 ![Tests](https://img.shields.io/badge/Tests-60%20passing-34C759)
 ![License](https://img.shields.io/badge/License-MIT-4934E1)
 
@@ -119,6 +120,11 @@ Estas variables solo se leen en compilaciones `DEBUG` y nunca entran en un binar
 3. Conecta tu iPhone, selecciona el dispositivo y pulsa **Run** (`⌘R`).
 
 ---
+
+## Integración continua y releases
+
+- **`ios-ci.yml`**: en cada push o pull request a `main` con cambios de código (los cambios solo de documentación se ignoran) compila la app y ejecuta los tests en un simulador iOS. También se puede lanzar a mano desde la pestaña *Actions*.
+- **`release.yml`**: al subir un tag `v*` (por ejemplo `git tag v1.1.0 && git push origin v1.1.0`) vuelve a pasar los tests y publica automáticamente la Release de GitHub con las notas de la versión correspondiente de `CHANGELOG.md`.
 
 ## Documentación y cumplimiento Apple
 
