@@ -113,11 +113,28 @@ El código fuente **no contiene ninguna clave API**. Si quieres precargar claves
 
 Estas variables solo se leen en compilaciones `DEBUG` y nunca entran en un binario `Release`.
 
-### Instalar en tu iPhone
+### Compilar con un LLM (copia y pega)
 
-1. Abre `ChatIA.xcodeproj` en Xcode.
-2. Selecciona tu equipo de firma (*Signing & Capabilities*) en los targets `ChatIA` y `ChatIAShareExtension`.
-3. Conecta tu iPhone, selecciona el dispositivo y pulsa **Run** (`⌘R`).
+¿No quieres pelearte con certificados y Bundle IDs? Abre un agente de código (Claude Code, Cursor, Codex, Grok Bot…) en la raíz del repositorio y pégale esto:
+
+```text
+Lee docs/BUILD_WITH_AI.md y síguelo de principio a fin para compilar e instalar NaN Chat en mi iPhone:
+verifica Xcode y que el iPhone está conectado con Modo de desarrollador, detecta mi Apple Team ID
+con "security find-identity -v -p codesigning", cambia DEVELOPMENT_TEAM y los Bundle IDs
+dev.686f6c61.chat* por unos míos únicos (sin App Group si uso cuenta gratuita), compila con xcodebuild
+(-allowProvisioningUpdates -skipPackagePluginValidation -skipMacroValidation), instala y lanza la app
+con xcrun devicectl. No hagas commit de mi Team ID ni de mis Bundle IDs. Pregúntame solo lo que
+únicamente yo pueda hacer (iniciar sesión con mi Apple ID, desbloquear el iPhone, confiar en el certificado).
+```
+
+### Instalar en tu iPhone (manual en Xcode)
+
+1. Añade tu Apple ID en **Xcode → Settings → Accounts** (vale una cuenta gratuita: firma de 7 días, sin App Groups).
+2. En *Signing & Capabilities* de `ChatIA`, `ChatIAShareExtension` y `ChatIATests`, elige tu **Team** y cambia los Bundle IDs `dev.686f6c61.chat*` por unos propios.
+3. Activa el **Modo de desarrollador** en el iPhone, conéctalo, selecciónalo y pulsa **Run** (`⌘R`).
+4. La primera vez: *Ajustes → General → VPN y gestión de dispositivos → [tu cuenta] → Confiar*.
+
+Guía completa (comandos de terminal, detección del Team ID, App Groups y errores comunes): [docs/BUILD_WITH_AI.md](docs/BUILD_WITH_AI.md).
 
 ---
 
