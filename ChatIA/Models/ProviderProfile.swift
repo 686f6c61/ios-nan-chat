@@ -4,6 +4,8 @@ enum AppBranding {
     static let displayName = "NaN Chat"
     static let subtitle = "Tu asistente IA personal"
     static let studioName = "Helmcode"
+    static let authorHandle = "@686f6c61"
+    static let authorURL = URL(string: "https://github.com/686f6c61")!
     static var versionFooter: String {
         let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0.0"
         return "v\(version) · by Helmcode"

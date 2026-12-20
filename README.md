@@ -8,6 +8,8 @@
 
 # NaN Chat
 
+Desarrollado por [@686f6c61](https://github.com/686f6c61) · Marca Helmcode
+
 ![SwiftUI](https://img.shields.io/badge/SwiftUI-iOS%2018%2B-4934E1?logo=swift&logoColor=white)
 ![SwiftData](https://img.shields.io/badge/SwiftData-100%25%20Local-34C759)
 ![Tests](https://img.shields.io/badge/Tests-57%20passing-34C759)

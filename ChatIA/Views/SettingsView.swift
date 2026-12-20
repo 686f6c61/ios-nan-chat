@@ -361,6 +361,9 @@ struct SettingsView: View {
                 Section {
                     LabeledContent("Aplicación", value: AppBranding.displayName)
                     LabeledContent("Marca", value: AppBranding.studioName)
+                    LabeledContent("Autor") {
+                        Link(AppBranding.authorHandle, destination: AppBranding.authorURL)
+                    }
                     LabeledContent("Versión", value: appVersionLabel)
                     LabeledContent("Atajos y Botón Acción", value: "Disponible en app Atajos")
                     LabeledContent("Compatibilidad", value: "iOS 17+")

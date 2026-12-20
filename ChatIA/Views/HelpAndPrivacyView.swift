@@ -40,6 +40,11 @@ struct HelpAndPrivacyView: View {
                                 .frame(height: 15)
                                 .accessibilityLabel(AppBranding.studioName)
                         }
+                        Link(destination: AppBranding.authorURL) {
+                            Text("Desarrollado por \(AppBranding.authorHandle)")
+                                .font(.caption)
+                                .foregroundStyle(BrandTheme.accentText)
+                        }
                     }
                     Spacer()
                 }
@@ -166,6 +171,9 @@ struct HelpAndPrivacyView: View {
                 }
                 Link(destination: URL(string: "https://github.com/686f6c61/ios-nan-chat/issues")!) {
                     Label("Soporte e incidencias", systemImage: "lifepreserver.fill")
+                }
+                Link(destination: AppBranding.authorURL) {
+                    Label("Desarrollado por \(AppBranding.authorHandle)", systemImage: "person.crop.circle")
                 }
             } header: {
                 Text("Información legal y soporte")
