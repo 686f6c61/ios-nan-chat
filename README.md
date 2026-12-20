@@ -1,9 +1,17 @@
+<p align="left">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/helmcode-logo-negativo.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/brand/helmcode-logo-positivo.svg" />
+    <img alt="Helmcode" src="docs/brand/helmcode-logo-positivo.svg" height="28" />
+  </picture>
+</p>
+
 # NaN Chat
 
-![SwiftUI](https://img.shields.io/badge/SwiftUI-iOS%2018%2B-007AFF?logo=swift&logoColor=white)
+![SwiftUI](https://img.shields.io/badge/SwiftUI-iOS%2018%2B-4934E1?logo=swift&logoColor=white)
 ![SwiftData](https://img.shields.io/badge/SwiftData-100%25%20Local-34C759)
-![Tests](https://img.shields.io/badge/Tests-58%20passing-34C759)
-![License](https://img.shields.io/badge/License-MIT-blue)
+![Tests](https://img.shields.io/badge/Tests-57%20passing-34C759)
+![License](https://img.shields.io/badge/License-MIT-4934E1)
 
 **Cliente iOS nativo, rápido y 100 % local para conversar con tus modelos de IA (BYOK — *Bring Your Own Key*) sin intermediarios ni telemetría.**
 
@@ -13,7 +21,7 @@ Todo se queda en tu iPhone: conversaciones, proyectos, memoria local, documentos
 
 ## Capturas de pantalla
 
-| Chat + A2UI v1.0 (Claro) | Chat + A2UI v1.0 (OLED Oscuro) | Proyectos y barra lateral | Modo Arena (2 modelos) |
+| Chat + A2UI v1.0 (Claro) | Chat + A2UI v1.0 (Oscuro Helmcode) | Proyectos y barra lateral | Modo Arena (2 modelos) |
 | :---: | :---: | :---: | :---: |
 | ![Chat A2UI Claro](docs/screenshots/01-chat-a2ui-light.png) | ![Chat A2UI Oscuro](docs/screenshots/02-chat-a2ui-dark.png) | ![Proyectos y barra lateral](docs/screenshots/03-sidebar-projects.png) | ![Modo Arena](docs/screenshots/04-arena.png) |
 

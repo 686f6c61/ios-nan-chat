@@ -15,7 +15,7 @@ struct AppLockOverlayView: View {
 
                 VStack(spacing: 6) {
                     Text(AppBranding.displayName)
-                        .font(.title2.weight(.bold))
+                        .font(.title2.weight(.medium))
                         .foregroundStyle(AppTheme.primaryText)
                     Text("Conversaciones protegidas con \(BiometricAuthService.biometryDisplayName)")
                         .font(.subheadline)

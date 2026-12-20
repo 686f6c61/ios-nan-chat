@@ -185,7 +185,7 @@ struct ArenaView: View {
         } label: {
             HStack(spacing: 6) {
                 Text(title)
-                    .font(.caption2.weight(.bold))
+                    .font(.caption2.weight(.semibold))
                     .foregroundStyle(.white)
                     .frame(width: 20, height: 20)
                     .background(tint)
@@ -224,7 +224,7 @@ struct ArenaView: View {
         return VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 6) {
                 Text(label)
-                    .font(.caption2.weight(.bold))
+                    .font(.caption2.weight(.semibold))
                     .padding(.horizontal, 7)
                     .padding(.vertical, 3)
                     .background(accent.opacity(0.16))

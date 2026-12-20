@@ -3,7 +3,11 @@ import Foundation
 enum AppBranding {
     static let displayName = "NaN Chat"
     static let subtitle = "Tu asistente IA personal"
-    static let versionFooter = "v3.1 · iOS"
+    static let studioName = "Helmcode"
+    static var versionFooter: String {
+        let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0.0"
+        return "v\(version) · by Helmcode"
+    }
 }
 
 enum APIFormat: String, Codable, CaseIterable, Sendable, Identifiable {

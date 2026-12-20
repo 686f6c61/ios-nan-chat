@@ -23,6 +23,30 @@ struct HelpAndPrivacyView: View {
     var body: some View {
         List {
             Section {
+                HStack(spacing: 14) {
+                    ChatEmblemView(size: 46)
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text(AppBranding.displayName)
+                            .font(.headline.weight(.medium))
+                            .foregroundStyle(AppTheme.primaryText)
+                        HStack(spacing: 6) {
+                            Text("by")
+                                .font(.caption)
+                                .foregroundStyle(AppTheme.secondaryText)
+                            Image("HelmcodeLogo")
+                                .resizable()
+                                .interpolation(.high)
+                                .scaledToFit()
+                                .frame(height: 15)
+                                .accessibilityLabel(AppBranding.studioName)
+                        }
+                    }
+                    Spacer()
+                }
+                .padding(.vertical, 4)
+            }
+
+            Section {
                 diagnosticRow(
                     title: "Bloqueo con \(BiometricAuthService.biometryDisplayName)",
                     subtitle: settings.faceIDLockEnabled
@@ -128,7 +152,7 @@ struct HelpAndPrivacyView: View {
                 )
                 infoRow(
                     icon: "arrow.left.arrow.right.circle.fill",
-                    tint: .blue,
+                    tint: AppTheme.accent,
                     title: "Envío directo a tu proveedor",
                     detail: "Tus mensajes y adjuntos viajan directamente desde tu iPhone al proveedor que elijas, sujetos a los términos y política de privacidad de dicho proveedor."
                 )

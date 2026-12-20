@@ -99,6 +99,30 @@ extension EnvironmentValues {
     }
 }
 
+/// Official Helmcode brand palette and surface tokens.
+enum BrandTheme {
+    static let indigoHex: UInt32 = 0x4934E1
+    static let indigoDarkTextHex: UInt32 = 0x818CF8
+    static let darkBackgroundHex: UInt32 = 0x0A0A0A
+    static let darkSurfaceHex: UInt32 = 0x111111
+    static let darkSurfaceRaisedHex: UInt32 = 0x161616
+
+    /// Primary Helmcode indigo (#4934E1) for solid fills and primary brand marks.
+    static let accent = Color(rgb: indigoHex)
+    /// WCAG-accessible indigo (#4934E1 on light, #818CF8 on dark) for text, icons, and links.
+    static let accentText = Color(light: indigoHex, dark: indigoDarkTextHex)
+    /// Subtle 10% indigo fill for highlighted badges and rows.
+    static let accentDim = Color(rgb: indigoHex).opacity(0.10)
+    /// Subtle 35% indigo border for focused or active surfaces.
+    static let accentBorder = Color(rgb: indigoHex).opacity(0.35)
+
+    static let darkBackground = Color(rgb: darkBackgroundHex)
+    static let darkSurface = Color(rgb: darkSurfaceHex)
+    static let darkSurfaceRaised = Color(rgb: darkSurfaceRaisedHex)
+    static let darkHairline = Color.white.opacity(0.09)
+    static let darkHairlineSubtle = Color.white.opacity(0.04)
+}
+
 enum AppTheme {
     nonisolated(unsafe) static var isOLEDMode: Bool = false
 
@@ -106,7 +130,7 @@ enum AppTheme {
         Color(
             UIColor { traits in
                 if traits.userInterfaceStyle == .dark {
-                    return isOLEDMode ? UIColor.black : UIColor(rgb: 0x0B0B0D)
+                    return isOLEDMode ? UIColor.black : UIColor(rgb: BrandTheme.darkBackgroundHex)
                 }
                 return UIColor(rgb: 0xFFFFFF)
             }
@@ -117,9 +141,20 @@ enum AppTheme {
         Color(
             UIColor { traits in
                 if traits.userInterfaceStyle == .dark {
-                    return isOLEDMode ? UIColor(white: 0.08, alpha: 1) : UIColor(rgb: 0x161618)
+                    return isOLEDMode ? UIColor(rgb: 0x0D0D0D) : UIColor(rgb: BrandTheme.darkSurfaceHex)
                 }
-                return UIColor(rgb: 0xF2F2F7)
+                return UIColor(rgb: 0xF4F4F6)
+            }
+        )
+    }
+
+    static var surfaceRaised: Color {
+        Color(
+            UIColor { traits in
+                if traits.userInterfaceStyle == .dark {
+                    return isOLEDMode ? UIColor(rgb: 0x141414) : UIColor(rgb: BrandTheme.darkSurfaceRaisedHex)
+                }
+                return UIColor(rgb: 0xECECEF)
             }
         )
     }
@@ -128,24 +163,29 @@ enum AppTheme {
         Color(
             UIColor { traits in
                 if traits.userInterfaceStyle == .dark {
-                    return isOLEDMode ? UIColor(white: 0.16, alpha: 1) : UIColor(rgb: 0x2C2C2E)
+                    return isOLEDMode
+                        ? UIColor.white.withAlphaComponent(0.12)
+                        : UIColor.white.withAlphaComponent(0.09)
                 }
-                return UIColor(rgb: 0xD1D1D6)
+                return UIColor(rgb: 0xE2E2E8)
             }
         )
     }
 
-    static let primaryText = Color(light: 0x1C1C1E, dark: 0xF5F5F7)
-    static let secondaryText = Color(light: 0x6C6C70, dark: 0x8E8E93)
-    static let accent = Color(light: 0x007AFF, dark: 0x0A84FF)
+    static let primaryText = Color(light: 0x111113, dark: 0xF5F5F7)
+    static let secondaryText = Color(light: 0x64646C, dark: 0x9898A0)
+    static let accent = BrandTheme.accentText
+    static let accentSolid = BrandTheme.accent
+    static let accentDim = BrandTheme.accentDim
+    static let accentBorder = BrandTheme.accentBorder
 
     static var codeBackground: Color {
         Color(
             UIColor { traits in
                 if traits.userInterfaceStyle == .dark {
-                    return isOLEDMode ? UIColor(white: 0.06, alpha: 1) : UIColor(rgb: 0x111113)
+                    return isOLEDMode ? UIColor(rgb: 0x0A0A0A) : UIColor(rgb: BrandTheme.darkSurfaceRaisedHex)
                 }
-                return UIColor(rgb: 0xF5F5F7)
+                return UIColor(rgb: 0xF4F4F6)
             }
         )
     }
@@ -159,6 +199,10 @@ enum AppTheme {
 }
 
 extension Color {
+    init(rgb: UInt32) {
+        self.init(UIColor(rgb: rgb))
+    }
+
     init(light: UInt32, dark: UInt32) {
         self.init(
             UIColor { traits in

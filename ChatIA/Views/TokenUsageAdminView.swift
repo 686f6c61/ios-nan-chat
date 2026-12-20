@@ -160,7 +160,7 @@ struct TokenUsageAdminView: View {
                             x: .value("Tokens", item.totalTokens),
                             y: .value("Proveedor", item.providerName)
                         )
-                        .foregroundStyle(providerColor(for: item.providerID).gradient)
+                        .foregroundStyle(providerColor(for: item.providerID))
                         .cornerRadius(6)
                         .annotation(position: .trailing) {
                             Text(TokenFormatter.compact(item.totalTokens))
@@ -259,7 +259,7 @@ struct TokenUsageAdminView: View {
     private func providerColor(for providerID: String) -> Color {
         switch providerID {
         case ProviderID.nanBuilders.rawValue, "nan_builders":
-            return .blue
+            return BrandTheme.accent
         case ProviderID.openAI.rawValue:
             return .teal
         case ProviderID.anthropic.rawValue:
@@ -280,7 +280,7 @@ struct TokenUsageAdminView: View {
                     .foregroundStyle(AppTheme.secondaryText)
             }
             Text(value)
-                .font(.headline.weight(.bold))
+                .font(.headline.weight(.semibold))
                 .foregroundStyle(AppTheme.primaryText)
                 .monospacedDigit()
                 .lineLimit(1)

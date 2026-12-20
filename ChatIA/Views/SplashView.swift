@@ -13,20 +13,30 @@ struct SplashView: View {
                     .padding(.bottom, 28)
 
                 Text(AppBranding.displayName)
-                    .font(.system(size: 28, weight: .bold, design: .default))
+                    .font(.system(size: 28, weight: .medium, design: .default))
                     .foregroundStyle(AppTheme.primaryText)
 
                 Text(AppBranding.subtitle)
-                    .font(.system(size: 16, weight: .regular))
+                    .font(.system(size: 16, weight: .light))
                     .foregroundStyle(AppTheme.secondaryText)
                     .padding(.top, 8)
 
                 Spacer()
 
-                Text(AppBranding.versionFooter)
-                    .font(.system(size: 13, weight: .medium))
-                    .foregroundStyle(AppTheme.secondaryText)
-                    .padding(.bottom, 28)
+                VStack(spacing: 10) {
+                    Image("HelmcodeLogo")
+                        .resizable()
+                        .interpolation(.high)
+                        .scaledToFit()
+                        .frame(height: 16)
+                        .opacity(0.85)
+                        .accessibilityLabel(AppBranding.studioName)
+
+                    Text(AppBranding.versionFooter)
+                        .font(.system(size: 12, weight: .regular, design: .monospaced))
+                        .foregroundStyle(AppTheme.secondaryText)
+                }
+                .padding(.bottom, 28)
             }
             .padding(.horizontal, 24)
         }

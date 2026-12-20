@@ -247,4 +247,14 @@ final class PolishPackTests: XCTestCase {
         let adHoc = settings.buildAdHocSystemPrompt(webSearchEnabled: false, a2uiEnabled: false)
         XCTAssertTrue(adHoc.contains("NUNCA uses rayas largas (—)"))
     }
+
+    func testBrandThemeUsesOfficialHelmcodePalette() {
+        XCTAssertEqual(BrandTheme.indigoHex, 0x4934E1)
+        XCTAssertEqual(BrandTheme.indigoDarkTextHex, 0x818CF8)
+        XCTAssertEqual(BrandTheme.darkBackgroundHex, 0x0A0A0A)
+        XCTAssertEqual(BrandTheme.darkSurfaceHex, 0x111111)
+        XCTAssertEqual(BrandTheme.darkSurfaceRaisedHex, 0x161616)
+        XCTAssertEqual(AppBranding.studioName, "Helmcode")
+        XCTAssertTrue(AppBranding.versionFooter.contains("Helmcode"))
+    }
 }

@@ -158,7 +158,7 @@ struct MessageBubbleView: View {
 
     private var bubbleBackground: Color {
         if message.role == .user {
-            return AppTheme.accent
+            return AppTheme.accentSolid
         }
         if message.errorText != nil && message.content.isEmpty {
             return Color.red.opacity(0.12)

@@ -2,6 +2,14 @@
 
 Todos los cambios notables de **NaN Chat** se documentan en este archivo siguiendo el formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [Versionado Semántico](https://semver.org/lang/es/).
 
+## [Unreleased]
+
+### Cambiado
+- **Identidad visual oficial de Helmcode**:
+  - **Iconos y pantalla de arranque**: rediseño completo a sangre completa (`1024×1024`, Light `#4934E1`, Dark `#0A0A0A` + `#818CF8`, Tinted monocromo) y `LaunchEmblem` generados a partir del isotipo hexagonal isométrico oficial de Helmcode sin gradientes ni brillos.
+  - **Paleta y superficies (`BrandTheme` / `AppTheme` / `AccentColor`)**: acento índigo oficial `#4934E1` (`#818CF8` para texto e iconos en modo oscuro con contraste accesible), superficies oscuras `#0A0A0A` / `#111111` / `#161616`, hairlines `rgba(255,255,255,0.09)` manteniendo el modo Claro y el modo **OLED negro puro (`#000000`)**, pesos tipográficos sobrios y gráfica de tokens de **NaN Builders** en `#4934E1` plano.
+  - **Branding en la app y documentación**: lockup oficial de Helmcode (*NaN Chat · by Helmcode*) en **Ayuda y privacidad**, splash y Ajustes, más cabecera adaptativa claro/oscuro en `README.md` y activos vectoriales en `docs/brand/`.
+
 ## [1.0.0] - 2026-12-20
 
 ### Añadido

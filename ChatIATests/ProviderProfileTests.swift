@@ -5,7 +5,9 @@ final class ProviderProfileTests: XCTestCase {
     func testAppBrandingUsesFinalName() {
         XCTAssertEqual(AppBranding.displayName, "NaN Chat")
         XCTAssertEqual(AppBranding.subtitle, "Tu asistente IA personal")
-        XCTAssertEqual(AppBranding.versionFooter, "v3.1 · iOS")
+        XCTAssertEqual(AppBranding.studioName, "Helmcode")
+        XCTAssertTrue(AppBranding.versionFooter.hasPrefix("v"))
+        XCTAssertTrue(AppBranding.versionFooter.contains("Helmcode"))
     }
 
     func testNanBuildersProfile() {
