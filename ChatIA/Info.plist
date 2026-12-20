@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>NaN Chat</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>es</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.productivity</string>
+	<key>NSCameraUsageDescription</key>
+	<string>NaN Chat necesita acceso a la cámara para adjuntar fotos a tus conversaciones.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>NaN Chat necesita acceso a tus fotos para adjuntar imágenes a tus conversaciones.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>NaN Chat necesita el micrófono para dictar mensajes en tus conversaciones.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>NaN Chat necesita el reconocimiento de voz para transcribir lo que dictas en el chat.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Usa Face ID para proteger tus conversaciones en NaN Chat.</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>dev.686f6c61.chat</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>chat686f6c61</string>
+				<string>nanchat</string>
+			</array>
+		</dict>
+	</array>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>LaunchBackground</string>
+		<key>UIImageName</key>
+		<string>LaunchEmblem</string>
+		<key>UIImageRespectsSafeAreaInsets</key>
+		<true/>
+	</dict>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+</dict>
+</plist>

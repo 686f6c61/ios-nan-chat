@@ -1,0 +1,34 @@
+# Changelog
+
+Todos los cambios notables de **NaN Chat** se documentan en este archivo siguiendo el formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [Versionado Semántico](https://semver.org/lang/es/).
+
+## [1.0.0] - 2026-12-20
+
+### Añadido
+- **Marca NaN Chat**: identidad completa en la app, Share Extension (*Enviar a NaN Chat*), Atajos de iOS, notificaciones, Face ID, copias de seguridad (`nan-chat-backup-*.json`) y esquema URL `nanchat://` (manteniendo compatibilidad con `chat686f6c61://`).
+- **Proveedores integrados y propios**: soporte nativo para **NaN Builders**, **OpenAI** y **Claude (Anthropic)**, más alta libre de proveedores personalizados compatibles con OpenAI o Anthropic (como **OpenRouter**, **Ollama**, **LM Studio** o servidores locales).
+- **Gestor de modelos visibles**: pantalla *Gestionar modelos* por proveedor con buscador, filtros (`Todos`, `Visibles`, `Ocultos`) y acciones rápidas (*Mostrar todos*, *Solo el actual*) aplicadas al chat, Ajustes, Chat temporal y Modo Arena.
+- **Espacio de Ayuda y privacidad**: diagnóstico de seguridad en tiempo real (Face ID, difuminado en selector de apps, claves en Llavero local, endpoints HTTPS/local), guía rápida, aviso sobre respuestas de IA externa y enlaces directos a Política de privacidad y Soporte.
+- **Streaming SSE + Markdown + A2UI v1.0**: renderizado nativo de bloques de código, tablas, tarjetas de razonamiento y componentes interactivos A2UI v1.0 en SwiftUI.
+- **Búsqueda web y `fetch_url`**: integración nativa con DuckDuckGo (sin clave), Tavily y Brave Search con fuentes clicables y síntesis garantizada para modelos locales o sin herramientas en el segundo turno.
+- **Proyectos, Memoria local, Modo Arena, Chat temporal y Voz**: carpetas con prompt y documentos de referencia, recuerdos locales, comparación de 2 modelos en paralelo, sesiones incógnito y conversación por voz continua en español.
+- **Consumo de tokens y copias JSON**: estadísticas reales por proveedor, modelo y mes en Swift Charts, y exportación/importación JSON sin claves API.
+- **Iconos iOS 18+**: variantes Default, Dark y Tinted en `AppIcon.appiconset`.
+
+### Seguridad
+- Almacenamiento de API keys en Llavero de iOS con `kSecAttrAccessibleWhenUnlockedThisDeviceOnly` y migración automática de entradas previas.
+- `SecureNetworkSession` efímera (`URLSessionConfiguration.ephemeral`) sin caché en disco (`Cache.db`) ni cookies persistentes.
+- Validación estricta de endpoints (`https://` obligatorio salvo `localhost`, `127.0.0.1`, `::1` y `.local`).
+- Eliminación automática de cabeceras `Authorization` y `x-api-key` en redirecciones entre dominios distintos.
+- Redacción automática de patrones de claves API en mensajes de error y visualización únicamente mediante huella (`Guardada en Llavero (••••XXXX)`).
+- Eliminación de claves literales en `#if DEBUG` (sustituidas por variables de entorno opcionales en Xcode Scheme).
+- Difuminado automático de la app al pasar al selector de aplicaciones.
+
+### Cumplimiento Apple
+- Añadido `PrivacyInfo.xcprivacy` en los targets `ChatIA` y `ChatIAShareExtension` (`NSPrivacyTracking = false`, `NSPrivacyCollectedDataTypes = []`, `NSPrivacyAccessedAPICategoryUserDefaults` con motivo `CA92.1`).
+- Añadido `ITSAppUsesNonExemptEncryption = NO` en `ChatIA/Info.plist`.
+- Lectura dinámica de versión (`CFBundleShortVersionString` y `CFBundleVersion`) en `SettingsView`.
+- Enfoque inicial solo iPhone (`TARGETED_DEVICE_FAMILY = 1`) con versión `1.0.0 (1)`.
+- Actualización de `AVAudioSession` a `.allowBluetoothHFP` para el SDK de iOS moderno.
+- Actualización de `ChatIAShareExtension` al esquema `nanchat://share` con soporte de contenedor compartido App Group (`group.dev.686f6c61.chat`) y respaldo limpio.
+- Suite verificada con **56/56 tests en verde** en 12 suites.
