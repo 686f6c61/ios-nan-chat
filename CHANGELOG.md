@@ -4,7 +4,21 @@ Todos los cambios notables de **NaN Chat** se documentan en este archivo siguien
 
 ## [Unreleased]
 
+### Añadido
+- **Presets reales de flujo de trabajo (`PromptPreset`, `PresetSwitcherPill`, `ChatView`, `PromptPresetsView`)**:
+  - Modelo enriquecido y retrocompatible con **categorías** (*General*, *Código*, *Escritura*, *Análisis*, *Productividad*), **plantilla inicial opcional** (`starterPrompt`), **temperatura propia** y **preferencia de búsqueda web** (`webSearchPreferred`).
+  - **6 presets integrados en español** listos para usar, editables y restaurables sin borrar los propios: *Asistente directo*, *Ingeniero iOS / Código*, *Redactor claro*, *Investigador con fuentes*, *Resumen ejecutivo* y *Crítico honesto*.
+  - **Selector rápido en el chat (`PresetSwitcherPill`)** junto al selector de modelo/proveedor y **tarjetas de arranque rápido en chats vacíos** para activar un preset en un toque (aplicando instrucciones, temperatura, búsqueda web y plantilla inicial), más atajos directos a *Gestionar presets* y *Personalidad y escritura*.
+  - **Editor completo de presets**: filtro por categorías, selector de iconos SF Symbols, deslizador de temperatura con accesos rápidos (`0.2` / `0.5` / `0.8`), preferencia de búsqueda web, duplicación, reordenación y vista previa desplegable.
+  - Persistencia del preset activo por conversación (`activePresetID` en SwiftData, ramificación y copias JSON).
+- **Personalidad y estilo de escritura simplificados (`WritingStyleConfig`, `WritingStyleSettingsView`)**:
+  - **Selector visual de personalidad en tarjetas** (incluyendo el nuevo perfil *Editorial*) con descripción en una línea.
+  - **11 chips de reglas rápidas de un toque**: *Sin rayas largas (`—`)*, *Sin frases de relleno*, *Ir al grano primero*, *Respuestas breves*, *Tuteo cercano*, *Español de España*, *Usar listas claras*, *Prosa sin listas*, *Sin emojis*, *Cuestionar supuestos* y *Código sin comentarios obvios*.
+  - **Barras instantáneas `+ Añadir rasgo` y `+ Añadir regla`** directamente en pantalla (sin modales ni cajas de texto multilínea incómodas), sugerencias de un toque, eliminación directa con `×` o gesto de deslizar, migración automática de reglas heredadas y **vista previa desplegable** de las instrucciones finales enviadas al modelo.
+- **Crédito de autoría (`@686f6c61`)**: atribución visible con enlace a [github.com/686f6c61](https://github.com/686f6c61) en `ProviderProfile` (`AppBranding`), **Ayuda y privacidad**, **Ajustes** y `README.md`.
+
 ### Cambiado
+- **Higiene del repositorio (`.gitignore`)**: endurecido para ignorar estrictamente artefactos de compilación (`.build-*/`, `DerivedData/`, `*.xcresult`), estado local de Xcode (`xcuserdata/`, `*.xcuserdatad`), claves/certificados (`.env*`, `*.pem`, `*.p12`, `*.mobileprovision`) y archivos temporales o de trabajo local.
 - **Identidad visual oficial de Helmcode**:
   - **Iconos y pantalla de arranque**: rediseño completo a sangre completa (`1024×1024`, Light `#4934E1`, Dark `#0A0A0A` + `#818CF8`, Tinted monocromo) y `LaunchEmblem` generados a partir del isotipo hexagonal isométrico oficial de Helmcode sin gradientes ni brillos.
   - **Paleta y superficies (`BrandTheme` / `AppTheme` / `AccentColor`)**: acento índigo oficial `#4934E1` (`#818CF8` para texto e iconos en modo oscuro con contraste accesible), superficies oscuras `#0A0A0A` / `#111111` / `#161616`, hairlines `rgba(255,255,255,0.09)` manteniendo el modo Claro y el modo **OLED negro puro (`#000000`)**, pesos tipográficos sobrios y gráfica de tokens de **NaN Builders** en `#4934E1` plano.

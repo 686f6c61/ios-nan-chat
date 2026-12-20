@@ -52,6 +52,7 @@ struct ChatIABackup: Codable, Equatable, Sendable {
         var a2uiEnabledOverride: Bool?
         var webSearchEnabledOverride: Bool?
         var projectID: UUID?
+        var activePresetID: UUID? = nil
         var messages: [MessageBackup]
     }
 
@@ -221,6 +222,7 @@ enum BackupService {
                 a2uiEnabledOverride: conv.a2uiEnabledOverride,
                 webSearchEnabledOverride: conv.webSearchEnabledOverride,
                 projectID: conv.projectID,
+                activePresetID: conv.activePresetID,
                 messages: messageBackups
             )
         }
@@ -323,7 +325,8 @@ enum BackupService {
                 isPinned: item.isPinned,
                 a2uiEnabledOverride: item.a2uiEnabledOverride,
                 webSearchEnabledOverride: item.webSearchEnabledOverride,
-                projectID: item.projectID
+                projectID: item.projectID,
+                activePresetID: item.activePresetID
             )
             context.insert(conv)
             summary.conversationsAdded += 1

@@ -66,8 +66,17 @@ struct SettingsView: View {
                     }
                     TextEditor(text: $settings.defaultSystemPrompt)
                         .frame(minHeight: 120)
-                    NavigationLink("Gestionar presets") {
+                    NavigationLink {
                         PromptPresetsView()
+                    } label: {
+                        HStack {
+                            Text("Gestionar presets")
+                            Spacer()
+                            Text("\(settings.promptPresets.count)")
+                                .font(.caption.weight(.medium))
+                                .foregroundStyle(AppTheme.secondaryText)
+                                .monospacedDigit()
+                        }
                     }
                 } header: {
                     Text("Prompt del sistema")
@@ -255,10 +264,11 @@ struct SettingsView: View {
                         HStack {
                             Label("Personalidad y estilo de escritura", systemImage: "pencil.and.outline")
                             Spacer()
-                            if settings.writingStyle.hasActiveRules {
-                                Text("Activo")
+                            let activeCount = settings.writingStyle.activeRuleCount
+                            if activeCount > 0 {
+                                Text(activeCount == 1 ? "1 activa" : "\(activeCount) activas")
                                     .font(.caption.weight(.semibold))
-                                    .foregroundStyle(AppTheme.accent)
+                                    .foregroundStyle(BrandTheme.accentText)
                             }
                         }
                     }

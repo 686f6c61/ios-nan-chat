@@ -12,7 +12,7 @@ Desarrollado por [@686f6c61](https://github.com/686f6c61) · Marca Helmcode
 
 ![SwiftUI](https://img.shields.io/badge/SwiftUI-iOS%2018%2B-4934E1?logo=swift&logoColor=white)
 ![SwiftData](https://img.shields.io/badge/SwiftData-100%25%20Local-34C759)
-![Tests](https://img.shields.io/badge/Tests-57%20passing-34C759)
+![Tests](https://img.shields.io/badge/Tests-60%20passing-34C759)
 ![License](https://img.shields.io/badge/License-MIT-4934E1)
 
 **Cliente iOS nativo, rápido y 100 % local para conversar con tus modelos de IA (BYOK — *Bring Your Own Key*) sin intermediarios ni telemetría.**
@@ -43,7 +43,8 @@ Todo se queda en tu iPhone: conversaciones, proyectos, memoria local, documentos
 - **Chat temporal (incógnito) y bloqueo con Face ID**: sesiones efímeras que desaparecen al cerrarlas sin tocar SwiftData, más bloqueo biométrico y difuminado automático en el selector de apps.
 - **Conversación por voz continua en español**: dictado con detección de silencio y lectura frase a frase 100 % nativa en iOS (`SFSpeechRecognizer` + `AVSpeechSynthesizer`).
 - **Gestor de modelos visibles**: cuando un proveedor expone decenas o cientos de modelos, busca, filtra (`Todos` / `Visibles` / `Ocultos`) y deja visibles solo tus favoritos en el chat, Ajustes y Modo Arena.
-- **Presets editables y reglas de estilo de escritura**: prompts reutilizables personalizables y reglas tipográficas/de tono (como evitar rayas largas `—` o ajustar el registro).
+- **Presets de flujo de trabajo en 1 toque**: 6 presets integrados editables (*Asistente directo*, *Ingeniero iOS / Código*, *Redactor claro*, *Investigador con fuentes*, *Resumen ejecutivo* y *Crítico honesto*) con categorías, temperatura propia, preferencia de búsqueda web y plantilla inicial, accesibles directamente desde la barra superior del chat y las tarjetas de inicio rápido.
+- **Personalidad y estilo de escritura sin fricción**: selector visual de personalidad en tarjetas (*Directo y técnico*, *Cercano*, *Editorial*, *Analítico*, *Creativo*, *Personalizada*), 11 chips de reglas rápidas en un toque (como *Sin rayas largas `—`*, *Sin relleno*, *Ir al grano*, *Español de España*, *Sin emojis* o *Código sin comentarios obvios*), barras instantáneas `+ Añadir rasgo` / `+ Añadir regla` y vista previa en vivo del prompt final.
 - **Consumo de tokens sin inventar costes**: desglose real por proveedor, modelo y mes con gráficas en Swift Charts.
 - **Share Extension y Atajos de iOS (App Intents)**: envía texto, enlaces, PDFs o imágenes desde cualquier app con *Enviar a NaN Chat* (`nanchat://share`) y lanza chats o modo voz desde Siri/Atajos (`nanchat://voice`, `nanchat://arena`, `nanchat://temporary`).
 - **Copias de seguridad JSON sin claves**: exporta e importa todo tu espacio (chats, proyectos, memoria, presets, modelos ocultos y proveedores personalizados) en JSON **sin incluir nunca ninguna clave API**.

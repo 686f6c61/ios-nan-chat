@@ -4,7 +4,7 @@ struct NewChatSetupView: View {
     @Environment(SettingsStore.self) private var settings
     @Environment(\.dismiss) private var dismiss
 
-    var onCreate: (ProviderID, String, String?) -> Void
+    var onCreate: (ProviderID, String, String?, PromptPreset?) -> Void
 
     @State private var providerID: ProviderID = .nanBuilders
     @State private var modelID = ""
@@ -56,7 +56,8 @@ struct NewChatSetupView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Crear") {
                         let prompt = systemPrompt.trimmingCharacters(in: .whitespacesAndNewlines)
-                        onCreate(providerID, modelID, prompt.isEmpty ? nil : prompt)
+                        let matchedPreset = settings.promptPresets.first(where: { $0.id == selectedPresetID && $0.prompt == prompt })
+                        onCreate(providerID, modelID, prompt.isEmpty ? nil : prompt, matchedPreset)
                         dismiss()
                     }
                 }

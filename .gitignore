@@ -1,23 +1,53 @@
-# Xcode
+# Xcode & Build Outputs
 DerivedData/
 build/
 .build/
-.build-device/
+.build-*/
+*.xcresult
+*.xcresult/
 *.xcuserstate
 *.xccheckout
 *.xcscmblueprint
 xcuserdata/
+*.xcuserdatad
 *.moved-aside
 *.hmap
 *.ipa
-*.dSYM.zip
 *.dSYM
-*.xcresult
+*.dSYM.zip
+*.dSYM*
 *.xcconfig
 
 # SwiftPM
 .swiftpm/
+Package.pins
 
-# macOS
+# Secrets, Certificates & Provisioning
+.env
+.env.*
+*.pem
+*.p12
+*.cer
+*.key
+*.mobileprovision
+*.provisionprofile
+
+# Logs, Temp & Editor Scratch Files
+*.log
+*.tmp
+*.swp
+*.swo
+*~
+*.bak
+*.orig
+scratch/
+.scratch/
+*.local.*
+
+# macOS & IDEs
 .DS_Store
 ._*
+.Spotlight-V100
+.Trashes
+.vscode/
+.idea/

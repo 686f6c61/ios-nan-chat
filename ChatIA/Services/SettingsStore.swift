@@ -507,7 +507,8 @@ final class SettingsStore {
         memories: [MemoryItem] = [],
         includeMemory: Bool = true
     ) -> String {
-        let base = (conversation.systemPromptOverride ?? defaultSystemPrompt)
+        let activePresetPrompt = activePreset(for: conversation)?.prompt
+        let base = (conversation.systemPromptOverride ?? activePresetPrompt ?? defaultSystemPrompt)
             .trimmingCharacters(in: .whitespacesAndNewlines)
         var sections: [String] = []
         if !base.isEmpty {
@@ -575,7 +576,29 @@ final class SettingsStore {
     }
 
     func resolvedTemperature(for conversation: Conversation) -> Double {
-        conversation.temperatureOverride ?? defaultTemperature
+        conversation.temperatureOverride ?? activePreset(for: conversation)?.temperature ?? defaultTemperature
+    }
+
+    func activePreset(for conversation: Conversation) -> PromptPreset? {
+        guard let id = conversation.activePresetID else { return nil }
+        return promptPresets.first(where: { $0.id == id })
+    }
+
+    func applyPreset(_ preset: PromptPreset?, to conversation: Conversation) {
+        if let preset {
+            conversation.activePresetID = preset.id
+            conversation.systemPromptOverride = preset.prompt
+            conversation.temperatureOverride = preset.temperature
+            if let webPref = preset.webSearchPreferred {
+                conversation.webSearchEnabledOverride = webPref
+            }
+        } else {
+            conversation.activePresetID = nil
+            conversation.systemPromptOverride = nil
+            conversation.temperatureOverride = nil
+            conversation.webSearchEnabledOverride = nil
+        }
+        conversation.touch()
     }
 
     func resolvedBaseURL(for conversation: Conversation) -> String {
@@ -637,19 +660,33 @@ final class SettingsStore {
         }
     }
 
-    func addPromptPreset(name: String, prompt: String, icon: String? = nil, subtitle: String? = nil) {
+    func addPromptPreset(
+        name: String,
+        prompt: String,
+        icon: String? = nil,
+        subtitle: String? = nil,
+        category: PresetCategory = .general,
+        starterPrompt: String? = nil,
+        temperature: Double? = nil,
+        webSearchPreferred: Bool? = nil
+    ) {
         let trimmedName = name.trimmingCharacters(in: .whitespacesAndNewlines)
         let trimmedPrompt = prompt.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmedName.isEmpty, !trimmedPrompt.isEmpty else { return }
         let trimmedIcon = icon?.trimmingCharacters(in: .whitespacesAndNewlines)
         let trimmedSub = subtitle?.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmedStarter = starterPrompt?.trimmingCharacters(in: .whitespacesAndNewlines)
         promptPresets.append(
             PromptPreset(
                 name: trimmedName,
                 prompt: trimmedPrompt,
                 isBuiltIn: false,
                 icon: trimmedIcon?.isEmpty == false ? trimmedIcon : nil,
-                subtitle: trimmedSub?.isEmpty == false ? trimmedSub : nil
+                subtitle: trimmedSub?.isEmpty == false ? trimmedSub : nil,
+                category: category,
+                starterPrompt: trimmedStarter?.isEmpty == false ? starterPrompt : nil,
+                temperature: temperature,
+                webSearchPreferred: webSearchPreferred
             )
         )
     }
@@ -660,6 +697,10 @@ final class SettingsStore {
         }
     }
 
+    func movePromptPresets(fromOffsets source: IndexSet, toOffset destination: Int) {
+        promptPresets.move(fromOffsets: source, toOffset: destination)
+    }
+
     func duplicatePromptPreset(_ preset: PromptPreset) {
         let copy = PromptPreset(
             id: UUID(),
@@ -667,7 +708,11 @@ final class SettingsStore {
             prompt: preset.prompt,
             isBuiltIn: false,
             icon: preset.icon,
-            subtitle: preset.subtitle
+            subtitle: preset.subtitle,
+            category: preset.category,
+            starterPrompt: preset.starterPrompt,
+            temperature: preset.temperature,
+            webSearchPreferred: preset.webSearchPreferred
         )
         if let index = promptPresets.firstIndex(where: { $0.id == preset.id }) {
             promptPresets.insert(copy, at: index + 1)

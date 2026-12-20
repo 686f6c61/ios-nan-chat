@@ -69,11 +69,12 @@ struct ConversationListView: View {
                 Text("Escribe un nombre corto para identificar este chat.")
             }
             .sheet(isPresented: $showNewChatSetup) {
-                NewChatSetupView { providerID, modelID, prompt in
+                NewChatSetupView { providerID, modelID, prompt, preset in
                     createConversation(
                         providerID: providerID,
                         modelID: modelID,
                         systemPrompt: prompt,
+                        preset: preset,
                         projectID: selectedProjectID
                     )
                 }
@@ -437,11 +438,13 @@ struct ConversationListView: View {
         )
     }
 
-    private func createConversation(providerID: ProviderID, modelID: String, systemPrompt: String?, projectID: UUID? = nil) {
+    private func createConversation(providerID: ProviderID, modelID: String, systemPrompt: String?, preset: PromptPreset? = nil, projectID: UUID? = nil) {
         let conversation = Conversation(projectID: projectID)
         conversation.providerOverride = providerID.rawValue
         conversation.modelOverride = modelID.trimmingCharacters(in: .whitespacesAndNewlines)
-        if let systemPrompt, systemPrompt != settings.defaultSystemPrompt {
+        if let preset {
+            settings.applyPreset(preset, to: conversation)
+        } else if let systemPrompt, systemPrompt != settings.defaultSystemPrompt {
             conversation.systemPromptOverride = systemPrompt
         }
         modelContext.insert(conversation)

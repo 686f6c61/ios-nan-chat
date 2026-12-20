@@ -13,6 +13,8 @@ struct ChatSettingsView: View {
     @State private var modelID = ""
     @State private var systemPrompt = ""
     @State private var temperature = 0.7
+    @State private var selectedPresetID: UUID? = nil
+    @State private var webSearchPreferred: Bool? = nil
 
     var body: some View {
         NavigationStack {
@@ -45,7 +47,15 @@ struct ChatSettingsView: View {
                     Toggle("Usar un prompt distinto", isOn: $useCustomPrompt)
                     if useCustomPrompt {
                         PromptPresetPicker(presets: settings.allPromptPresets) { preset in
+                            selectedPresetID = preset.id
                             systemPrompt = preset.prompt
+                            if let temp = preset.temperature {
+                                useCustomTemperature = true
+                                temperature = temp
+                            }
+                            if let webPref = preset.webSearchPreferred {
+                                webSearchPreferred = webPref
+                            }
                         }
                         TextEditor(text: $systemPrompt)
                             .frame(minHeight: 120)
@@ -107,6 +117,9 @@ struct ChatSettingsView: View {
         providerID = settings.resolvedProvider(for: conversation).id
         modelID = settings.resolvedModel(for: conversation)
 
+        selectedPresetID = conversation.activePresetID
+        webSearchPreferred = conversation.webSearchEnabledOverride
+
         if let override = conversation.systemPromptOverride {
             useCustomPrompt = true
             systemPrompt = override
@@ -129,6 +142,19 @@ struct ChatSettingsView: View {
         conversation.modelOverride = modelID.trimmingCharacters(in: .whitespacesAndNewlines)
         conversation.systemPromptOverride = useCustomPrompt ? systemPrompt : nil
         conversation.temperatureOverride = useCustomTemperature ? temperature : nil
+        if useCustomPrompt,
+           let presetID = selectedPresetID,
+           let preset = settings.promptPresets.first(where: { $0.id == presetID }),
+           preset.prompt == systemPrompt {
+            conversation.activePresetID = presetID
+        } else if !useCustomPrompt {
+            conversation.activePresetID = nil
+        } else {
+            conversation.activePresetID = nil
+        }
+        if let webSearchPreferred {
+            conversation.webSearchEnabledOverride = webSearchPreferred
+        }
         conversation.touch()
         try? modelContext.save()
     }

@@ -248,6 +248,120 @@ final class PolishPackTests: XCTestCase {
         XCTAssertTrue(adHoc.contains("NUNCA uses rayas largas (—)"))
     }
 
+    // MARK: - 7. Rich Presets: Backward-Compatible Decoding & Activation
+
+    func testPromptPresetBackwardCompatibleDecoding() throws {
+        let legacyJSON = """
+        {
+            "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+            "name": "Legacy",
+            "prompt": "Sé breve.",
+            "isBuiltIn": false
+        }
+        """
+        let decoded = try JSONDecoder().decode(PromptPreset.self, from: Data(legacyJSON.utf8))
+        XCTAssertEqual(decoded.name, "Legacy")
+        XCTAssertEqual(decoded.prompt, "Sé breve.")
+        XCTAssertEqual(decoded.category, .general)
+        XCTAssertNil(decoded.starterPrompt)
+        XCTAssertNil(decoded.temperature)
+        XCTAssertNil(decoded.webSearchPreferred)
+    }
+
+    func testApplyPresetGovernsPromptTemperatureAndWebSearch() throws {
+        let suiteName = "test.preset.apply.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        let settings = SettingsStore(defaults: defaults)
+        settings.defaultTemperature = 0.7
+        settings.webSearchEnabledByDefault = false
+        settings.writingStyle.forbidEmDash = true
+        settings.writingStyle.addWritingRule("Cita siempre la versión exacta.")
+
+        let conv = Conversation(a2uiEnabledOverride: false)
+        let researcher = try XCTUnwrap(settings.promptPresets.first(where: { $0.name == "Investigador con fuentes" }))
+
+        settings.applyPreset(researcher, to: conv)
+        XCTAssertEqual(settings.activePreset(for: conv)?.id, researcher.id)
+        XCTAssertEqual(settings.resolvedTemperature(for: conv), 0.3)
+        XCTAssertTrue(settings.resolvedWebSearchEnabled(for: conv))
+
+        let resolved = settings.resolvedSystemPrompt(for: conv)
+        XCTAssertTrue(resolved.contains("investigador riguroso"))
+        XCTAssertTrue(resolved.contains("NUNCA uses rayas largas (—)"))
+        XCTAssertTrue(resolved.contains("Cita siempre la versión exacta."))
+
+        // Switching to Code preset updates temperature to 0.2
+        let coder = try XCTUnwrap(settings.promptPresets.first(where: { $0.name == "Ingeniero iOS / Código" }))
+        settings.applyPreset(coder, to: conv)
+        XCTAssertEqual(settings.activePreset(for: conv)?.id, coder.id)
+        XCTAssertEqual(settings.resolvedTemperature(for: conv), 0.2)
+
+        // Clearing preset restores global defaults
+        settings.applyPreset(nil, to: conv)
+        XCTAssertNil(settings.activePreset(for: conv))
+        XCTAssertEqual(settings.resolvedTemperature(for: conv), 0.7)
+        XCTAssertFalse(settings.resolvedWebSearchEnabled(for: conv))
+    }
+
+    // MARK: - 8. WritingStyleConfig Quick Rules, Traits, Legacy Migration & Backward-Compatible Decoding
+
+    func testWritingStyleQuickRulesTraitsAndLegacyMigration() throws {
+        let legacyJSON = """
+        {
+            "personality": "directTechnical",
+            "customPersonality": "Ingeniero pragmático",
+            "forbidEmDash": true,
+            "noFiller": false,
+            "conciseMode": true,
+            "spainSpanish": true,
+            "avoidUnnecessaryLists": false,
+            "customWritingRules": "- Usa ejemplos reales\\n• Sin rodeos"
+        }
+        """
+        var style = try JSONDecoder().decode(WritingStyleConfig.self, from: Data(legacyJSON.utf8))
+        XCTAssertTrue(style.forbidEmDash)
+        XCTAssertFalse(style.noEmojis)
+        XCTAssertTrue(style.customRuleItems.isEmpty)
+
+        style.migrateLegacyTextIfNeeded()
+        XCTAssertEqual(style.customWritingRules, "")
+        XCTAssertEqual(style.customRuleItems, ["Usa ejemplos reales", "Sin rodeos"])
+        XCTAssertEqual(style.customPersonality, "")
+        XCTAssertEqual(style.customPersonalityTraits, ["Ingeniero pragmático"])
+
+        // Adding duplicates is ignored case-insensitively
+        style.addWritingRule("  usa ejemplos reales ")
+        XCTAssertEqual(style.customRuleItems.count, 2)
+
+        // Adding & removing new rules and traits
+        style.addWritingRule("Incluye complejidad Big-O")
+        XCTAssertEqual(style.customRuleItems.count, 3)
+        style.removeWritingRule("Sin rodeos")
+        XCTAssertEqual(style.customRuleItems, ["Usa ejemplos reales", "Incluye complejidad Big-O"])
+
+        style.directLead = true
+        style.informalTu = true
+        style.noEmojis = true
+        style.challengeAssumptions = true
+        style.cleanCodeNoObviousComments = true
+        style.useClearLists = true
+        style.addPersonalityTrait("Escéptico con el hype")
+
+        let block = try XCTUnwrap(style.promptBlock())
+        XCTAssertTrue(block.contains("NUNCA uses rayas largas (—)"))
+        XCTAssertTrue(block.contains("Ve al grano desde la primera frase"))
+        XCTAssertTrue(block.contains("tuteo cercano"))
+        XCTAssertTrue(block.contains("No uses emojis"))
+        XCTAssertTrue(block.contains("Cuestiona supuestos débiles"))
+        XCTAssertTrue(block.contains("evita comentarios obvios"))
+        XCTAssertTrue(block.contains("listas claras"))
+        XCTAssertTrue(block.contains("Escéptico con el hype"))
+        XCTAssertTrue(block.contains("Incluye complejidad Big-O"))
+        XCTAssertGreaterThanOrEqual(style.activeRuleCount, 12)
+    }
+
     func testBrandThemeUsesOfficialHelmcodePalette() {
         XCTAssertEqual(BrandTheme.indigoHex, 0x4934E1)
         XCTAssertEqual(BrandTheme.indigoDarkTextHex, 0x818CF8)

@@ -35,8 +35,17 @@ final class CustomProviderTests: XCTestCase {
 
     func testBuiltInPromptPresetsAreSpanishAndComplete() {
         let names = BuiltInPromptPresets.all.map(\.name)
-        XCTAssertEqual(names, ["Asistente general", "Programador", "Revisor directo", "Resumen de documentos", "Traductor"])
+        XCTAssertEqual(names, [
+            "Asistente directo",
+            "Ingeniero iOS / Código",
+            "Redactor claro",
+            "Investigador con fuentes",
+            "Resumen ejecutivo",
+            "Crítico honesto"
+        ])
         XCTAssertTrue(BuiltInPromptPresets.all.allSatisfy(\.isBuiltIn))
         XCTAssertTrue(BuiltInPromptPresets.all.allSatisfy { !$0.prompt.isEmpty })
+        XCTAssertTrue(BuiltInPromptPresets.all.contains(where: { $0.webSearchPreferred == true }))
+        XCTAssertTrue(BuiltInPromptPresets.all.contains(where: { $0.temperature == 0.2 }))
     }
 }

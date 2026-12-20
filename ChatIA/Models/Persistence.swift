@@ -21,6 +21,7 @@ final class Conversation {
     var a2uiEnabledOverride: Bool?
     var webSearchEnabledOverride: Bool?
     var projectID: UUID? = nil
+    var activePresetID: UUID? = nil
 
     @Relationship(deleteRule: .cascade, inverse: \ChatMessage.conversation)
     var messages: [ChatMessage] = []
@@ -37,7 +38,8 @@ final class Conversation {
         isPinned: Bool = false,
         a2uiEnabledOverride: Bool? = nil,
         webSearchEnabledOverride: Bool? = nil,
-        projectID: UUID? = nil
+        projectID: UUID? = nil,
+        activePresetID: UUID? = nil
     ) {
         self.id = id
         self.title = title
@@ -51,6 +53,7 @@ final class Conversation {
         self.a2uiEnabledOverride = a2uiEnabledOverride
         self.webSearchEnabledOverride = webSearchEnabledOverride
         self.projectID = projectID
+        self.activePresetID = activePresetID
     }
 
     var orderedMessages: [ChatMessage] {
@@ -419,7 +422,8 @@ enum ConversationBrancher {
             isPinned: false,
             a2uiEnabledOverride: original.a2uiEnabledOverride,
             webSearchEnabledOverride: original.webSearchEnabledOverride,
-            projectID: original.projectID
+            projectID: original.projectID,
+            activePresetID: original.activePresetID
         )
         context.insert(branched)
 

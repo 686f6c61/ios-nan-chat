@@ -14,6 +14,8 @@ struct ChatView: View {
     @State private var shareURL: URL?
     @State private var memoryDraftText: String?
     @State private var showVoiceConversation = false
+    @State private var showManagePresets = false
+    @State private var showWritingStyle = false
     @FocusState private var composerFocused: Bool
 
     init(conversationID: UUID, onSelectConversation: ((UUID) -> Void)? = nil) {
@@ -60,7 +62,7 @@ struct ChatView: View {
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: 14) {
                         if conversation.orderedMessages.isEmpty {
-                            emptyChatHint
+                            emptyChatView(for: conversation)
                         }
 
                         ForEach(conversation.orderedMessages, id: \.id) { message in
@@ -117,9 +119,21 @@ struct ChatView: View {
                 .scrollDismissesKeyboard(.interactively)
                 .background(AppTheme.background)
                 .safeAreaInset(edge: .top, spacing: 0) {
-                    HStack {
+                    HStack(spacing: 8) {
                         Spacer(minLength: 0)
                         ProviderSwitcherView(conversation: conversation)
+                        PresetSwitcherPill(
+                            conversation: conversation,
+                            onSelectPreset: { preset in
+                                applyPresetToChat(
+                                    preset,
+                                    conversation: conversation,
+                                    prefillStarter: conversation.orderedMessages.isEmpty
+                                )
+                            },
+                            onManagePresets: { showManagePresets = true },
+                            onOpenWritingStyle: { showWritingStyle = true }
+                        )
                         Spacer(minLength: 0)
                     }
                     .padding(.horizontal, 12)
@@ -306,26 +320,206 @@ struct ChatView: View {
                 MemoryItemEditorSheet(existing: nil, initialText: memoryDraftText)
             }
         }
+        .sheet(isPresented: $showManagePresets) {
+            NavigationStack {
+                PromptPresetsView()
+                    .toolbar {
+                        ToolbarItem(placement: .confirmationAction) {
+                            Button("Listo") { showManagePresets = false }
+                        }
+                    }
+            }
+        }
+        .sheet(isPresented: $showWritingStyle) {
+            NavigationStack {
+                WritingStyleSettingsView()
+                    .toolbar {
+                        ToolbarItem(placement: .confirmationAction) {
+                            Button("Listo") { showWritingStyle = false }
+                        }
+                    }
+            }
+        }
         .fullScreenCover(isPresented: $showVoiceConversation) {
             VoiceConversationView(conversation: conversation)
         }
     }
 
-    private var emptyChatHint: some View {
-        VStack(spacing: 8) {
-            Image(systemName: "sparkles")
-                .font(.largeTitle)
-                .foregroundStyle(AppTheme.accent)
-            Text("Empieza a escribir")
-                .font(.headline)
-                .foregroundStyle(AppTheme.primaryText)
-            Text("Puedes adjuntar fotos y documentos, dictar el mensaje, cambiar el proveedor y el modelo, y detener la respuesta mientras se genera.")
-                .font(.subheadline)
-                .foregroundStyle(AppTheme.secondaryText)
-                .multilineTextAlignment(.center)
+    private func applyPresetToChat(_ preset: PromptPreset?, conversation: Conversation, prefillStarter: Bool) {
+        let previousStarter = settings.activePreset(for: conversation)?.trimmedStarterPrompt
+        settings.applyPreset(preset, to: conversation)
+        try? modelContext.save()
+
+        guard prefillStarter else { return }
+        let currentDraft = session.draft.trimmingCharacters(in: .whitespacesAndNewlines)
+        let wasPreviousStarter = previousStarter != nil && session.draft == previousStarter
+        if let starter = preset?.trimmedStarterPrompt, (currentDraft.isEmpty || wasPreviousStarter) {
+            session.draft = starter
+        } else if preset == nil && wasPreviousStarter {
+            session.draft = ""
+        }
+    }
+
+    @ViewBuilder
+    private func emptyChatView(for conversation: Conversation) -> some View {
+        let activePreset = settings.activePreset(for: conversation)
+        let presetColumns = [
+            GridItem(.flexible(), spacing: 10),
+            GridItem(.flexible(), spacing: 10)
+        ]
+
+        VStack(spacing: 18) {
+            VStack(spacing: 8) {
+                ChatEmblemView(size: 46)
+                Text("¿En qué trabajamos?")
+                    .font(.title3.weight(.semibold))
+                    .foregroundStyle(AppTheme.primaryText)
+                Text("Elige un preset para arrancar con contexto, temperatura y búsqueda listos, o escribe directamente.")
+                    .font(.footnote)
+                    .foregroundStyle(AppTheme.secondaryText)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 12)
+            }
+            .padding(.top, 12)
+
+            if let activePreset {
+                HStack(spacing: 10) {
+                    Image(systemName: activePreset.resolvedIcon)
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(BrandTheme.accentText)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Preset activo: \(activePreset.name)")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(AppTheme.primaryText)
+                        if !activePreset.metadataBadges.isEmpty {
+                            Text(activePreset.metadataBadges.joined(separator: " · "))
+                                .font(.caption2)
+                                .foregroundStyle(BrandTheme.accentText)
+                        }
+                    }
+                    Spacer(minLength: 0)
+                    Button {
+                        applyPresetToChat(nil, conversation: conversation, prefillStarter: true)
+                    } label: {
+                        Image(systemName: "xmark.circle.fill")
+                            .foregroundStyle(AppTheme.secondaryText)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Quitar preset activo")
+                }
+                .padding(.horizontal, 12)
+                .padding(.vertical, 9)
+                .background(BrandTheme.accentDim)
+                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .strokeBorder(BrandTheme.accentBorder, lineWidth: 1)
+                )
+            }
+
+            if !settings.allPromptPresets.isEmpty {
+                LazyVGrid(columns: presetColumns, spacing: 10) {
+                    ForEach(settings.allPromptPresets) { preset in
+                        let isSelected = activePreset?.id == preset.id
+                        Button {
+                            applyPresetToChat(
+                                isSelected ? nil : preset,
+                                conversation: conversation,
+                                prefillStarter: true
+                            )
+                        } label: {
+                            VStack(alignment: .leading, spacing: 6) {
+                                HStack(spacing: 6) {
+                                    Image(systemName: preset.resolvedIcon)
+                                        .font(.system(size: 13, weight: .medium))
+                                        .foregroundStyle(isSelected ? BrandTheme.accentText : AppTheme.accent)
+                                    Spacer(minLength: 0)
+                                    if isSelected {
+                                        Image(systemName: "checkmark.circle.fill")
+                                            .font(.caption)
+                                            .foregroundStyle(BrandTheme.accentText)
+                                    } else if preset.webSearchPreferred == true {
+                                        Image(systemName: "globe")
+                                            .font(.caption2)
+                                            .foregroundStyle(AppTheme.secondaryText)
+                                    }
+                                }
+
+                                Text(preset.name)
+                                    .font(.subheadline.weight(.semibold))
+                                    .foregroundStyle(AppTheme.primaryText)
+                                    .lineLimit(1)
+
+                                Text(preset.subtitle ?? preset.prompt)
+                                    .font(.caption2)
+                                    .foregroundStyle(AppTheme.secondaryText)
+                                    .lineLimit(2)
+                                    .multilineTextAlignment(.leading)
+
+                                if !preset.metadataBadges.isEmpty {
+                                    Text(preset.metadataBadges.prefix(2).joined(separator: " · "))
+                                        .font(.caption2.weight(.medium))
+                                        .foregroundStyle(isSelected ? BrandTheme.accentText : AppTheme.secondaryText)
+                                        .lineLimit(1)
+                                }
+                            }
+                            .frame(maxWidth: .infinity, minHeight: 96, alignment: .topLeading)
+                            .padding(11)
+                            .background(isSelected ? BrandTheme.accentDim : AppTheme.surface)
+                            .clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 13, style: .continuous)
+                                    .strokeBorder(isSelected ? BrandTheme.accentBorder : AppTheme.hairline, lineWidth: 1)
+                            )
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+
+            HStack(spacing: 10) {
+                Button {
+                    showManagePresets = true
+                } label: {
+                    Label("Gestionar presets", systemImage: "slider.horizontal.3")
+                        .font(.caption.weight(.medium))
+                        .padding(.horizontal, 11)
+                        .padding(.vertical, 7)
+                        .background(AppTheme.surface)
+                        .foregroundStyle(AppTheme.secondaryText)
+                        .clipShape(Capsule())
+                        .overlay(
+                            Capsule()
+                                .strokeBorder(AppTheme.hairline, lineWidth: 1)
+                        )
+                }
+                .buttonStyle(.plain)
+
+                Button {
+                    showWritingStyle = true
+                } label: {
+                    let count = settings.writingStyle.activeRuleCount
+                    Label(
+                        count > 0 ? "Estilo (\(count))" : "Personalidad y estilo",
+                        systemImage: "pencil.and.outline"
+                    )
+                    .font(.caption.weight(.medium))
+                    .padding(.horizontal, 11)
+                    .padding(.vertical, 7)
+                    .background(count > 0 ? BrandTheme.accentDim : AppTheme.surface)
+                    .foregroundStyle(count > 0 ? BrandTheme.accentText : AppTheme.secondaryText)
+                    .clipShape(Capsule())
+                    .overlay(
+                        Capsule()
+                            .strokeBorder(count > 0 ? BrandTheme.accentBorder : AppTheme.hairline, lineWidth: 1)
+                    )
+                }
+                .buttonStyle(.plain)
+            }
+            .padding(.top, 2)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 48)
+        .padding(.vertical, 16)
     }
 
     private func errorBanner(_ text: String) -> some View {
