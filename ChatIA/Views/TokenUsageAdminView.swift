@@ -160,12 +160,13 @@ struct TokenUsageAdminView: View {
                             x: .value("Tokens", item.totalTokens),
                             y: .value("Proveedor", item.providerName)
                         )
-                        .foregroundStyle(AppTheme.accent.gradient)
+                        .foregroundStyle(providerColor(for: item.providerID).gradient)
                         .cornerRadius(6)
                         .annotation(position: .trailing) {
                             Text(TokenFormatter.compact(item.totalTokens))
                                 .font(.caption2.weight(.semibold))
                                 .foregroundStyle(AppTheme.secondaryText)
+                                .monospacedDigit()
                         }
                     }
                     .chartXAxis(.hidden)
@@ -174,7 +175,10 @@ struct TokenUsageAdminView: View {
 
                     ForEach(byProvider) { item in
                         VStack(alignment: .leading, spacing: 4) {
-                            HStack {
+                            HStack(spacing: 8) {
+                                Circle()
+                                    .fill(providerColor(for: item.providerID))
+                                    .frame(width: 9, height: 9)
                                 Text(item.providerName)
                                     .font(.subheadline.weight(.semibold))
                                 Spacer()
@@ -249,6 +253,19 @@ struct TokenUsageAdminView: View {
             }
         } message: {
             Text("Se eliminarán todos los registros de consumo de tokens. Tus conversaciones no se verán afectadas.")
+        }
+    }
+
+    private func providerColor(for providerID: String) -> Color {
+        switch providerID {
+        case ProviderID.nanBuilders.rawValue, "nan_builders":
+            return .blue
+        case ProviderID.openAI.rawValue:
+            return .teal
+        case ProviderID.anthropic.rawValue:
+            return .orange
+        default:
+            return .purple
         }
     }
 

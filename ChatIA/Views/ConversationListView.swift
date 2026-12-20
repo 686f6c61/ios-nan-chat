@@ -50,20 +50,6 @@ struct ConversationListView: View {
                 }
                 ToolbarItemGroup(placement: .topBarTrailing) {
                     Button {
-                        showTemporaryChat = true
-                    } label: {
-                        Image(systemName: "eye.slash")
-                    }
-                    .accessibilityLabel("Chat temporal")
-
-                    Button {
-                        showArena = true
-                    } label: {
-                        Image(systemName: "square.split.2x1")
-                    }
-                    .accessibilityLabel("Modo Arena")
-
-                    Button {
                         showNewChatSetup = true
                     } label: {
                         Image(systemName: "square.and.pencil")
@@ -560,8 +546,13 @@ private struct ConversationRow: View {
                     .font(.headline)
                     .foregroundStyle(AppTheme.primaryText)
                     .lineLimit(1)
+            }
+            Text(conversation.previewText)
+                .font(.subheadline)
+                .foregroundStyle(AppTheme.secondaryText)
+                .lineLimit(2)
+            HStack(spacing: 6) {
                 if let project {
-                    Spacer(minLength: 4)
                     HStack(spacing: 3) {
                         Image(systemName: project.icon)
                         Text(project.name)
@@ -574,22 +565,18 @@ private struct ConversationRow: View {
                     .clipShape(Capsule())
                     .lineLimit(1)
                 }
-            }
-            Text(conversation.previewText)
-                .font(.subheadline)
-                .foregroundStyle(AppTheme.secondaryText)
-                .lineLimit(2)
-            HStack(spacing: 6) {
                 if conversation.providerOverride != nil {
                     Text(settings.resolvedProvider(for: conversation).displayName)
+                        .lineLimit(1)
                 }
                 if let model = conversation.modelOverride, !model.isEmpty {
                     Text("·")
                     Text(model)
                         .lineLimit(1)
                 }
-                Spacer()
+                Spacer(minLength: 4)
                 Text(conversation.updatedAt, format: .relative(presentation: .named))
+                    .lineLimit(1)
             }
             .font(.caption)
             .foregroundStyle(AppTheme.secondaryText)

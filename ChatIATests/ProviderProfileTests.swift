@@ -10,7 +10,7 @@ final class ProviderProfileTests: XCTestCase {
 
     func testNanBuildersProfile() {
         let profile = ProviderCatalog.nanBuilders
-        XCTAssertEqual(profile.displayName, "Nan Builders")
+        XCTAssertEqual(profile.displayName, "NaN Builders")
         XCTAssertEqual(profile.defaultBaseURL, "https://api.nan.builders/v1")
         XCTAssertEqual(profile.defaultModel, "deepseek-v4-flash")
         XCTAssertEqual(profile.apiKeyPlaceholder, "sk-...")

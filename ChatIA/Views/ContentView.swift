@@ -254,11 +254,11 @@ struct ContentView: View {
         let cal = Calendar.current
         let lastMonth = cal.date(byAdding: .month, value: -1, to: now) ?? now
         let samples: [TokenUsageRecord] = [
-            TokenUsageRecord(timestamp: now, providerID: "nan_builders", providerName: "Nan Builders", model: "claude-sonnet-5-5", promptTokens: 18400, completionTokens: 9600),
-            TokenUsageRecord(timestamp: now, providerID: "nan_builders", providerName: "Nan Builders", model: "deepseek-v4-flash", promptTokens: 32500, completionTokens: 14800),
+            TokenUsageRecord(timestamp: now, providerID: "nan_builders", providerName: "NaN Builders", model: "claude-sonnet-5-5", promptTokens: 18400, completionTokens: 9600),
+            TokenUsageRecord(timestamp: now, providerID: "nan_builders", providerName: "NaN Builders", model: "deepseek-v4-flash", promptTokens: 32500, completionTokens: 14800),
             TokenUsageRecord(timestamp: now, providerID: "custom-ollama", providerName: "Ollama (propio)", model: "qwen3:32b", promptTokens: 14200, completionTokens: 8900),
             TokenUsageRecord(timestamp: now, providerID: "openai", providerName: "OpenAI", model: "gpt-6.2-sol", promptTokens: 9800, completionTokens: 5400),
-            TokenUsageRecord(timestamp: lastMonth, providerID: "nan_builders", providerName: "Nan Builders", model: "claude-sonnet-5-5", promptTokens: 21000, completionTokens: 11200),
+            TokenUsageRecord(timestamp: lastMonth, providerID: "nan_builders", providerName: "NaN Builders", model: "claude-sonnet-5-5", promptTokens: 21000, completionTokens: 11200),
             TokenUsageRecord(timestamp: lastMonth, providerID: "anthropic", providerName: "Claude", model: "claude-sonnet-4-5", promptTokens: 12600, completionTokens: 7300)
         ]
         for s in samples { modelContext.insert(s) }

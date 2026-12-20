@@ -256,7 +256,11 @@ enum TokenFormatter {
     static func number(_ count: Int) -> String {
         let formatter = NumberFormatter()
         formatter.numberStyle = .decimal
-        formatter.locale = Locale(identifier: "es_ES")
-        return formatter.string(from: NSNumber(value: count)) ?? "\(count)"
+        formatter.groupingSeparator = "."
+        formatter.decimalSeparator = ","
+        formatter.usesGroupingSeparator = true
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.groupingSize = 3
+        return formatter.string(from: NSNumber(value: count)) ?? count.formatted(.number)
     }
 }

@@ -47,16 +47,22 @@ struct ProviderSwitcherView: View {
                 }
             }
         } label: {
-            VStack(spacing: 1) {
+            HStack(spacing: 6) {
                 Text(currentProvider.displayName)
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(AppTheme.primaryText)
+                Text("·")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(AppTheme.secondaryText)
                 Text(currentModel)
-                    .font(.caption2)
+                    .font(.caption)
                     .foregroundStyle(AppTheme.secondaryText)
                     .lineLimit(1)
+                Image(systemName: "chevron.down")
+                    .font(.system(size: 10, weight: .semibold))
+                    .foregroundStyle(AppTheme.secondaryText)
             }
-            .padding(.horizontal, 10)
+            .padding(.horizontal, 12)
             .padding(.vertical, 6)
             .background(AppTheme.surface)
             .clipShape(Capsule())

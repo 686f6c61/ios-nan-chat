@@ -116,6 +116,21 @@ struct ChatView: View {
                 }
                 .scrollDismissesKeyboard(.interactively)
                 .background(AppTheme.background)
+                .safeAreaInset(edge: .top, spacing: 0) {
+                    HStack {
+                        Spacer(minLength: 0)
+                        ProviderSwitcherView(conversation: conversation)
+                        Spacer(minLength: 0)
+                    }
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 7)
+                    .background(AppTheme.background.opacity(0.96))
+                    .overlay(alignment: .bottom) {
+                        Rectangle()
+                            .fill(AppTheme.hairline)
+                            .frame(height: 0.75)
+                    }
+                }
                 .onChange(of: scrollSignature(conversation)) { _, _ in
                     withAnimation(.easeOut(duration: 0.18)) {
                         proxy.scrollTo("bottom-anchor", anchor: .bottom)
@@ -176,30 +191,27 @@ struct ChatView: View {
         .navigationTitle(conversation.title)
         .toolbar {
             ToolbarItem(placement: .principal) {
-                VStack(spacing: 3) {
-                    HStack(spacing: 5) {
-                        if let project = projects.first(where: { $0.id == conversation.projectID }) {
-                            Image(systemName: project.icon)
-                                .font(.caption)
-                                .foregroundStyle(Color(hex: project.colorHex))
-                        }
-                        Text(conversation.title)
-                            .font(.headline)
-                            .foregroundStyle(AppTheme.primaryText)
-                            .lineLimit(1)
-                        let totalTok = conversation.orderedMessages.compactMap(\.totalTokens).reduce(0, +)
-                        if totalTok > 0 {
-                            Text(TokenFormatter.compact(totalTok))
-                                .font(.caption2.weight(.medium))
-                                .padding(.horizontal, 6)
-                                .padding(.vertical, 2)
-                                .background(AppTheme.surface)
-                                .foregroundStyle(AppTheme.secondaryText)
-                                .clipShape(Capsule())
-                                .monospacedDigit()
-                        }
+                HStack(spacing: 6) {
+                    if let project = projects.first(where: { $0.id == conversation.projectID }) {
+                        Image(systemName: project.icon)
+                            .font(.caption)
+                            .foregroundStyle(Color(hex: project.colorHex))
                     }
-                    ProviderSwitcherView(conversation: conversation)
+                    Text(conversation.title)
+                        .font(.headline)
+                        .foregroundStyle(AppTheme.primaryText)
+                        .lineLimit(1)
+                    let totalTok = conversation.orderedMessages.compactMap(\.totalTokens).reduce(0, +)
+                    if totalTok > 0 {
+                        Text(TokenFormatter.compact(totalTok))
+                            .font(.caption2.weight(.medium))
+                            .padding(.horizontal, 6)
+                            .padding(.vertical, 2)
+                            .background(AppTheme.surface)
+                            .foregroundStyle(AppTheme.secondaryText)
+                            .clipShape(Capsule())
+                            .monospacedDigit()
+                    }
                 }
             }
             ToolbarItem(placement: .topBarTrailing) {

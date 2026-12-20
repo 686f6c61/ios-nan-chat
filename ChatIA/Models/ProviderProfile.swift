@@ -72,7 +72,7 @@ enum ProviderKeychain {
 enum ProviderCatalog {
     static let nanBuilders = ProviderProfile(
         id: .nanBuilders,
-        displayName: "Nan Builders",
+        displayName: "NaN Builders",
         format: .openAICompatible,
         defaultBaseURL: "https://api.nan.builders/v1",
         defaultModel: "deepseek-v4-flash",

@@ -13,6 +13,7 @@ struct ComposerView: View {
     var onStop: () -> Void
 
     @State private var pickerItems: [PhotosPickerItem] = []
+    @State private var showPhotoPicker = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -114,71 +115,73 @@ struct ComposerView: View {
             }
 
             HStack(alignment: .bottom, spacing: 8) {
-                PhotosPicker(
-                    selection: $pickerItems,
-                    maxSelectionCount: 6,
-                    matching: .images
-                ) {
-                    Image(systemName: "photo.on.rectangle")
-                        .font(.system(size: 20))
-                        .foregroundStyle(AppTheme.accent)
-                        .frame(width: 28, height: 32)
-                }
-                .disabled(session.isStreaming)
-                .accessibilityLabel("Adjuntar fotos")
+                Menu {
+                    Button {
+                        showPhotoPicker = true
+                    } label: {
+                        Label("Foto de la galería", systemImage: "photo.on.rectangle")
+                    }
 
-                Button {
-                    session.showCamera = true
-                } label: {
-                    Image(systemName: "camera")
-                        .font(.system(size: 20))
-                        .foregroundStyle(AppTheme.accent)
-                        .frame(width: 28, height: 32)
-                }
-                .disabled(session.isStreaming)
-                .accessibilityLabel("Hacer una foto")
+                    Button {
+                        session.showCamera = true
+                    } label: {
+                        Label("Hacer foto", systemImage: "camera")
+                    }
 
-                Button {
-                    session.showDocumentPicker = true
+                    Button {
+                        session.showDocumentPicker = true
+                    } label: {
+                        Label("Adjuntar documento", systemImage: "doc")
+                    }
                 } label: {
-                    Image(systemName: "paperclip")
-                        .font(.system(size: 20))
+                    Image(systemName: "plus")
+                        .font(.system(size: 17, weight: .semibold))
                         .foregroundStyle(AppTheme.accent)
-                        .frame(width: 28, height: 32)
-                }
-                .disabled(session.isStreaming)
-                .accessibilityLabel("Adjuntar documento")
-
-                Button {
-                    session.toggleDictation()
-                } label: {
-                    Image(systemName: session.dictation.isRecording ? "mic.fill" : "mic")
-                        .font(.system(size: 20))
-                        .foregroundStyle(session.dictation.isRecording ? Color.red : AppTheme.accent)
-                        .frame(width: 28, height: 32)
-                        .scaleEffect(session.dictation.isRecording ? 1.12 : 1)
-                        .animation(
-                            session.dictation.isRecording
-                                ? .easeInOut(duration: 0.7).repeatForever(autoreverses: true)
-                                : .default,
-                            value: session.dictation.isRecording
+                        .frame(width: 36, height: 36)
+                        .background(AppTheme.surface)
+                        .clipShape(Circle())
+                        .overlay(
+                            Circle()
+                                .strokeBorder(AppTheme.hairline, lineWidth: 1)
                         )
                 }
                 .disabled(session.isStreaming)
-                .accessibilityLabel(session.dictation.isRecording ? "Detener dictado" : "Dictar mensaje")
+                .accessibilityLabel("Adjuntar archivo o foto")
 
-                TextField("Escribe un mensaje…", text: $session.draft, axis: .vertical)
-                    .textFieldStyle(.plain)
-                    .lineLimit(1...6)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 10)
-                    .background(AppTheme.surface)
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 18, style: .continuous)
-                            .strokeBorder(session.dictation.isRecording ? Color.red.opacity(0.55) : AppTheme.hairline, lineWidth: 1)
-                    )
-                    .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                HStack(alignment: .bottom, spacing: 6) {
+                    TextField("Escribe un mensaje…", text: $session.draft, axis: .vertical)
+                        .textFieldStyle(.plain)
+                        .lineLimit(1...6)
+                        .padding(.leading, 12)
+                        .padding(.vertical, 9)
+                        .disabled(session.isStreaming)
+
+                    Button {
+                        session.toggleDictation()
+                    } label: {
+                        Image(systemName: session.dictation.isRecording ? "mic.fill" : "mic")
+                            .font(.system(size: 18))
+                            .foregroundStyle(session.dictation.isRecording ? Color.red : AppTheme.secondaryText)
+                            .frame(width: 30, height: 30)
+                            .scaleEffect(session.dictation.isRecording ? 1.12 : 1)
+                            .animation(
+                                session.dictation.isRecording
+                                    ? .easeInOut(duration: 0.7).repeatForever(autoreverses: true)
+                                    : .default,
+                                value: session.dictation.isRecording
+                            )
+                    }
+                    .padding(.trailing, 6)
+                    .padding(.bottom, 4)
                     .disabled(session.isStreaming)
+                    .accessibilityLabel(session.dictation.isRecording ? "Detener dictado" : "Dictar mensaje")
+                }
+                .background(AppTheme.surface)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 20, style: .continuous)
+                        .strokeBorder(session.dictation.isRecording ? Color.red.opacity(0.55) : AppTheme.hairline, lineWidth: 1)
+                )
+                .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
 
                 if session.isStreaming {
                     Button(action: onStop) {
@@ -206,6 +209,12 @@ struct ComposerView: View {
                 .fill(AppTheme.hairline)
                 .frame(height: 1)
         }
+        .photosPicker(
+            isPresented: $showPhotoPicker,
+            selection: $pickerItems,
+            maxSelectionCount: 6,
+            matching: .images
+        )
         .fileImporter(
             isPresented: $session.showDocumentPicker,
             allowedContentTypes: DocumentAttachmentService.supportedTypes,

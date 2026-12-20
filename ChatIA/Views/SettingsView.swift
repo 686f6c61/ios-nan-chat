@@ -432,14 +432,39 @@ struct SettingsView: View {
     }
 
     @ViewBuilder
+    private func apiKeyStatusBadge(isConfigured: Bool) -> some View {
+        HStack(spacing: 4) {
+            Circle()
+                .fill(isConfigured ? Color.green : AppTheme.secondaryText.opacity(0.6))
+                .frame(width: 6, height: 6)
+            Text(isConfigured ? "Configurada" : "Sin clave")
+                .font(.caption2.weight(.semibold))
+        }
+        .padding(.horizontal, 8)
+        .padding(.vertical, 3)
+        .background(isConfigured ? Color.green.opacity(0.14) : AppTheme.surface)
+        .foregroundStyle(isConfigured ? Color.green : AppTheme.secondaryText)
+        .clipShape(Capsule())
+    }
+
+    @ViewBuilder
     private func builtInSection(_ profile: ProviderProfile, settings: SettingsStore) -> some View {
         Section {
             LabeledContent("URL base", value: profile.defaultBaseURL)
             LabeledContent("Formato", value: profile.format.displayName)
 
-            SecureField(profile.apiKeyPlaceholder, text: apiKeyBinding(settings, provider: profile.id))
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
+            VStack(alignment: .leading, spacing: 6) {
+                HStack {
+                    Text("API Key")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(AppTheme.secondaryText)
+                    Spacer()
+                    apiKeyStatusBadge(isConfigured: !settings.apiKey(for: profile.id).trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                }
+                SecureField(profile.apiKeyPlaceholder, text: apiKeyBinding(settings, provider: profile.id))
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+            }
 
             if let fp = SecurityGuard.maskedFingerprint(for: settings.apiKey(for: profile.id)) {
                 Label(fp, systemImage: "lock.fill")
@@ -502,9 +527,18 @@ struct SettingsView: View {
                 }
             }
 
-            SecureField(profile.apiKeyPlaceholder, text: apiKeyBinding(settings, provider: profile.id))
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
+            VStack(alignment: .leading, spacing: 6) {
+                HStack {
+                    Text("API Key")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(AppTheme.secondaryText)
+                    Spacer()
+                    apiKeyStatusBadge(isConfigured: !settings.apiKey(for: profile.id).trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                }
+                SecureField(profile.apiKeyPlaceholder, text: apiKeyBinding(settings, provider: profile.id))
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+            }
 
             if let fp = SecurityGuard.maskedFingerprint(for: settings.apiKey(for: profile.id)) {
                 Label(fp, systemImage: "lock.fill")
@@ -582,7 +616,7 @@ struct SettingsView: View {
     private func footer(for profile: ProviderProfile) -> String {
         switch profile.id {
         case .nanBuilders:
-            return "Pega la clave de Nan Builders (empieza por sk-...). Se guarda solo en el Llavero de iOS."
+            return "Pega la clave de NaN Builders (empieza por sk-...). Se guarda solo en el Llavero de iOS."
         case .openAI:
             return "Pega la clave de OpenAI. La URL base ya es https://api.openai.com/v1 y el modelo inicial es gpt-6.2-sol."
         case .anthropic:
